@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.egg-info/
+build/
+dist/
+.proofline/
+proofline-*.html
+checkout-lab/
