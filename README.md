@@ -94,4 +94,3 @@ py -m unittest discover -s tests -v
 
 Integration tests launch the CLI, run Python checks and simulate both HTTP APIs on loopback. They don't require downloaded models or measure a model's accuracy. The GitHub Actions workflow runs the tests on Windows and Ubuntu. For a guided tour and a hands-on exercise, see [BUILD.md](BUILD.md).
 
-**Inspiration:** [bmap02/Cortex](https://github.com/bmap02/Cortex) inspired the local terminal workflow. Proofline is an independent Python implementation focused on comparing proposed fixes. See the official [Ollama chat API](https://docs.ollama.com/api/chat) and [structured output guide](https://docs.ollama.com/capabilities/structured-outputs) for the model protocol.
