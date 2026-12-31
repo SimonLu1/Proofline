@@ -105,19 +105,14 @@ py -m unittest discover -s tests -v
 
 In `tests/test_cli.py`, the simulated server is deliberate. Known answers let you verify that a second try really uses the original code and the first failure. In `tests/test_guards.py`, review what happens if someone edits the project during review. Before adding a new model provider, write a failing test for its request and response format.
 
-## 8. Create a separate GitHub repo when you're ready
+## 8. Share a change
 
-Create an empty GitHub repository named `Proofline` under your account. Don't add a starter README. Open a terminal at **this project's root**, outside your personal website repository. Confirm you see `proofline`, `tests` and `README.md`. Review the file list before committing; the commands below include only the project files.
+To contribute a fix, fork the repository, clone your fork and create a branch. Start by adding a test that fails on the old code. Make the smallest change that passes it, then run the full suite. From the root of your clone:
 
 ```powershell
-git init -b main
-git add .gitattributes .gitignore .github proofline tests README.md BUILD.md pyproject.toml
+py -m unittest discover -s tests -v
 git status
-git commit -m "Build a local assistant that checks fixes against the original test suite"
-git remote add origin https://github.com/SimonLu1/Proofline.git
-git push -u origin main
+git diff
 ```
 
-If you used a different repository name or account, substitute its HTTPS URL. Don't publish reports from private projects. The GitHub Actions workflow will run the regression tests without requiring a live model.
-
-**A short demo for an interview:** show the failing $50 case, explain why the first edit breaks $49.99, then open the passing diff. Show a change you personally added and the test that made it necessary. Be clear about which parts were scripted, where you used AI, and what you verified yourself.
+Commit only the files relevant to the fix, push your branch to your fork and open a pull request. Describe how to reproduce the bug, which test used to fail and what changed. Keep local practice files and private reports out of the commit.

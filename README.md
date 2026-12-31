@@ -2,6 +2,10 @@
 
 **A local coding assistant that tests a fix before it touches your source file.**
 
+[**Download ZIP**](https://github.com/SimonLu1/Proofline/archive/refs/heads/main.zip) · [Releases](https://github.com/SimonLu1/Proofline/releases) · [Build walkthrough](BUILD.md) · [MIT license](LICENSE)
+
+**Quick start:** Extract the ZIP, open a terminal in the folder containing this README, and run `py -m proofline demo` on Windows or `python3 -m proofline demo` on macOS and Linux. Requires Python 3.11 or newer. No model download is needed for the demo.
+
 A checkout charges $5.99 to ship a $50 order. Changing the cutoff to $49.98 makes that order ship for free. It also gives free shipping to the wrong customer. Proofline reruns the original tests in a fresh copy for every proposal, flags new failures and shows which cases changed.
 
 | Checkout case | Original | First edit | Second edit |
@@ -15,7 +19,7 @@ Run the example, inspect the report, then try the same task with a local languag
 
 ## 1. Get the demo running
 
-Install [Python 3.11 or newer](https://www.python.org/downloads/windows/) if you need it. Extract the ZIP. In VS Code, choose **File → Open Folder** and select the folder that contains this README, `proofline` and `tests`. Open **Terminal → New Terminal**.
+Install [Python 3.11 or newer](https://www.python.org/downloads/) if you need it. In VS Code, choose **File → Open Folder** and select the extracted folder that contains this README, `proofline` and `tests`. Open **Terminal → New Terminal**.
 
 ```powershell
 py --version
@@ -88,6 +92,6 @@ All attempts start with the same snapshot. A source or test change before approv
 py -m unittest discover -s tests -v
 ```
 
-Integration tests launch the CLI, run Python checks and simulate both HTTP APIs on loopback. They don't require downloaded models or measure a model's accuracy. The GitHub Actions workflow runs the tests on Windows and Ubuntu. For a guided tour, an exercise and GitHub instructions, see [BUILD.md](BUILD.md).
+Integration tests launch the CLI, run Python checks and simulate both HTTP APIs on loopback. They don't require downloaded models or measure a model's accuracy. The GitHub Actions workflow runs the tests on Windows and Ubuntu. For a guided tour and a hands-on exercise, see [BUILD.md](BUILD.md).
 
 **Inspiration:** [bmap02/Cortex](https://github.com/bmap02/Cortex) inspired the local terminal workflow. Proofline is an independent Python implementation focused on comparing proposed fixes. See the official [Ollama chat API](https://docs.ollama.com/api/chat) and [structured output guide](https://docs.ollama.com/capabilities/structured-outputs) for the model protocol.
